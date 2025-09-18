@@ -17,8 +17,9 @@ class Program
             Console.WriteLine("---- MENÚ PRINCIPAL ----");
             Console.WriteLine("1. Registrar venta");
             Console.WriteLine("2. Consultar ventas (general)");
-            Console.WriteLine("3. Eliminar venta");
-            Console.WriteLine("4. Salir");
+            Console.WriteLine("3. Consultar ingresos totales");
+            Console.WriteLine("4. Eliminar venta");
+            Console.WriteLine("5. Salir");
             Console.Write("Seleccione una opción: ");
             int opcion = int.Parse(Console.ReadLine());
 
@@ -31,9 +32,12 @@ class Program
                     ConsultarVentas();
                     break;
                 case 3:
-                    EliminarVenta();
+                    ConsultarIngresoTotal();
                     break;
                 case 4:
+                    EliminarVenta();
+                    break;
+                case 5:
                     salir = true;
                     break;
                 default:
@@ -44,6 +48,14 @@ class Program
         }
     }
 
+    private static void ConsultarIngresoTotal()
+    {
+        Console.Clear();
+        Console.WriteLine("Ingreso total generado:");
+        float ingreso = servicio.CalcularIngresoTotal();
+        Console.WriteLine(ingreso);
+        Pausa();
+    }
 
     static void RegistrarVenta()
     {

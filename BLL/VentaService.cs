@@ -75,6 +75,7 @@ namespace BLL
 
         public float CalcularIngresoTotal()
         {
+            ListaVentas = VentaRepo.ObtenerTodas();
             float IngresoTotal = 0;
             for (int i = 0; i < ListaVentas.Count; i++)
             {
