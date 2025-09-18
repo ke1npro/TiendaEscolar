@@ -2,9 +2,6 @@
 using Entity;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BLL
 {
@@ -14,7 +11,6 @@ namespace BLL
         List<Venta> ListaVentas;
         public VentaService() {
             VentaRepo = new VentaRepository();
-            ListaVentas = VentaRepo.ObtenerTodas();
         }
 
         public string Agregar(string cliente, float subtotal)
@@ -52,6 +48,29 @@ namespace BLL
             }
             
 
+        }
+        public string Eliminar(int id)
+        {
+            ListaVentas = VentaRepo.ObtenerTodas();
+            int contador = 0;
+            foreach (var item in ListaVentas)
+            {
+                if (id == item.IdVenta)
+                {
+                    var mensaje = VentaRepo.Eliminar(contador);
+                    return mensaje;
+                    
+                }
+                contador++;
+            }
+            return "No se encontró el registro";
+
+        }
+
+        public List<Venta> ObtenerTodas()
+        {
+            ListaVentas = VentaRepo.ObtenerTodas();
+            return ListaVentas;
         }
 
         public float CalcularIngresoTotal()
