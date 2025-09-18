@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.ComTypes;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -12,18 +13,40 @@ namespace DAL
     public class VentaRepository
     {
         List<Venta> ListaVentas;
+        public VentaRepository()
+        {
+            ListaVentas = ObtenerTodas();
+        }
 
         String ruta = "Ventas.txt";
 
-
+        public string Agregar(int id,string cliente, float subtotal, float descuento, float total)
+        {
+            StreamWriter escritor = new StreamWriter(ruta,true);
+            try
+            {
+                escritor.WriteLine($"{id};{cliente};{subtotal};{descuento};{total}");
+                escritor.Close();
+                return $"Registro {id} añadido exitosamente";
+            }
+            catch (Exception ex)
+            {
+                return $"Error al registrar. {ex}";
+            }
+        }
         public string Eliminar(Venta venta)
         {
             StreamWriter escritor = new StreamWriter(ruta);
-            List<Venta> listaVentas = ObtenerTodas();
+            
 
             try
             {
-                ListaVentas.Remove(venta);
+                ListaVentas.Remove(venta); 
+                for(int i = 0;i< ListaVentas.Count; i++)
+                {
+                    escritor.WriteLine($"{venta.IdVenta};{venta.Cliente};{venta.Subtotal};{venta.Descuento};{venta.Total}");
+                }
+                escritor.Close();
                 return $"Registro eliminado exitosamente";
             }
             catch (Exception ex)
@@ -31,8 +54,10 @@ namespace DAL
                 return $"Hubo un error al eliminar. {ex}";
 
             }
+            
 
         }
+
 
         public List<Venta> ObtenerTodas()
         {
@@ -58,7 +83,12 @@ namespace DAL
 
         }
 
-
+        public int ObtenerIdUltimoElemento()
+        {
+            int IndiceUltimo= ListaVentas.Count-1;
+            int id = ListaVentas[IndiceUltimo].IdVenta;
+            return id;
+        }
 
         private Venta Mapear(string linea)
         {
