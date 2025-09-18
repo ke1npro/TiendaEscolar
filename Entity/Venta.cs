@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Entity
+﻿namespace Entity
 {
     public class Venta
     {
@@ -13,6 +7,15 @@ namespace Entity
         public float Subtotal { get; set; }
         public float Descuento { get; set; }
         public float Total { get; set; }
-
+        public Venta(){}
+        public Venta(int Id,string cliente,float subtotal,float desc,float total)
+        {
+            IdVenta = Id;
+            Cliente = cliente;
+            Subtotal = subtotal;
+            Descuento = desc;
+            Total = total;
+        }
+        
     }
 }
